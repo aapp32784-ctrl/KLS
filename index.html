@@ -1,0 +1,2073 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Pengurangan Kelas 1</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: linear-gradient(135deg, #FFE5B4 0%, #FFCCCB 50%, #E6E6FA 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid #FF69B4;
+        }
+
+        .game-title {
+            font-size: 2.5rem;
+            color: #FF1493;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        .teacher-info {
+            background: #F0F8FF;
+            border: 2px solid #4169E1;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .teacher-name {
+            font-size: 1.3rem;
+            color: #4169E1;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .teacher-nip {
+            font-size: 1.1rem;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .encouragement {
+            font-size: 1.2rem;
+            color: #32CD32;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            background: #F0F8FF;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #87CEEB;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            color: #4169E1;
+            font-weight: bold;
+        }
+
+        .score-value {
+            font-size: 1.5rem;
+            color: #FF4500;
+            font-weight: bold;
+        }
+
+        .question-area {
+            background: #FFFACD;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 3px solid #FFD700;
+            position: relative;
+        }
+
+        .question-text {
+            font-size: 2rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .visual-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            min-height: 120px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .fruit {
+            font-size: 3rem;
+            margin: 5px;
+            animation: wiggle 1s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .fruit:hover {
+            transform: scale(1.2);
+        }
+
+        .fruit.removing {
+            animation: fadeOut 0.8s ease-out forwards;
+        }
+
+        .minus-sign {
+            font-size: 4rem;
+            color: #FF6347;
+            margin: 0 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .answer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .answer-btn {
+            font-size: 1.8rem;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #FF69B4, #FF1493);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .answer-btn.correct {
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            animation: correctAnswer 0.6s ease-out;
+        }
+
+        .answer-btn.wrong {
+            background: linear-gradient(45deg, #FF6347, #DC143C);
+            animation: wrongAnswer 0.6s ease-out;
+        }
+
+        .feedback {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback.correct {
+            color: #32CD32;
+            animation: celebration 1s ease-out;
+        }
+
+        .feedback.wrong {
+            color: #FF6347;
+            animation: shake 0.5s ease-out;
+        }
+
+        .next-btn {
+            font-size: 1.3rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #8B4513;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .celebration-emoji {
+            font-size: 3rem;
+            animation: spin 1s linear infinite;
+            margin: 0 10px;
+        }
+
+        .clapping-hands {
+            font-size: 4rem;
+            animation: clap 0.5s ease-in-out 6;
+            margin: 0 15px;
+        }
+
+        .crying-sticker {
+            font-size: 6rem;
+            animation: cry 1s ease-in-out 3;
+            margin: 0 15px;
+        }
+
+        .drum-animation {
+            font-size: 5rem;
+            animation: drumBeat 0.3s ease-in-out 8;
+            margin: 0 15px;
+        }
+
+        .sound-effect {
+            position: absolute;
+            font-size: 2rem;
+            animation: soundWave 1s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.3); }
+        }
+
+        @keyframes correctAnswer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wrongAnswer {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes celebration {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes clap {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.2) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        @keyframes cry {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-15px) scale(1.05); }
+            50% { transform: translateY(8px) scale(0.95); }
+            75% { transform: translateY(-8px) scale(1.02); }
+        }
+
+        @keyframes drumBeat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-3deg); }
+            50% { transform: scale(1.3) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        @keyframes soundWave {
+            0% { 
+                opacity: 1; 
+                transform: scale(0.5) translateY(0); 
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1) translateY(-20px); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: scale(1.5) translateY(-40px); 
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        .menu-selection {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .menu-title {
+            font-size: 1.8rem;
+            color: #FF1493;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .menu-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 30px 25px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .menu-desc {
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #87CEEB, #4169E1);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .animal-emoji {
+            font-size: 8rem;
+            margin: 20px 0;
+            animation: animalBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes animalBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #F0F8FF;
+            border-radius: 20px;
+            border: 2px solid #4169E1;
+        }
+
+        .login-form label {
+            display: block;
+            font-size: 1.2rem;
+            color: #4169E1;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #87CEEB;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: white;
+            color: #333;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .student-info, .teacher-info {
+            background: #F0F8FF;
+            border: 2px solid #4169E1;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .student-name, .teacher-name {
+            font-size: 1.3rem;
+            color: #4169E1;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #FFE5B4, #FFCCCB);
+            border: 2px solid #FF69B4;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FF1493;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .results-table {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #87CEEB;
+            overflow-x: auto;
+        }
+
+        .comprehensive-table .table-header {
+            display: grid;
+            grid-template-columns: 0.5fr 2.5fr 1.5fr 1.5fr 1fr 1fr 1fr 1.5fr;
+            gap: 10px;
+            padding: 15px;
+            background: #4169E1;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .comprehensive-table .table-row {
+            display: grid;
+            grid-template-columns: 0.5fr 2.5fr 1.5fr 1.5fr 1fr 1fr 1fr 1.5fr;
+            gap: 10px;
+            padding: 12px 15px;
+            border-bottom: 1px solid #E0E0E0;
+            align-items: center;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .detail-table .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1.5fr;
+            gap: 15px;
+            padding: 15px;
+            background: #32CD32;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .detail-table .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1.5fr;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #E0E0E0;
+            align-items: center;
+            text-align: center;
+        }
+
+        .no-data-row {
+            background: #FFF8DC !important;
+            opacity: 0.7;
+        }
+
+        .table-row:nth-child(even) {
+            background: #F8F8F8;
+        }
+
+        .score-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .score-excellent {
+            background: #32CD32;
+        }
+
+        .score-good {
+            background: #FFD700;
+            color: #8B4513;
+        }
+
+        .score-fair {
+            background: #FF6347;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .student-summary {
+            margin: 30px 0;
+        }
+
+        .student-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .student-card {
+            background: white;
+            border: 2px solid #87CEEB;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .student-card-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4169E1;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #E0E0E0;
+            padding-bottom: 10px;
+        }
+
+        .student-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .student-stat {
+            text-align: center;
+            padding: 10px;
+            background: #F8F8F8;
+            border-radius: 8px;
+        }
+
+        .student-stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .student-stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .quiz-attempts {
+            margin-top: 15px;
+        }
+
+        .quiz-attempt {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: #F0F8FF;
+            border-radius: 8px;
+            border-left: 4px solid #4169E1;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+        }
+
+        .quiz-type {
+            font-weight: bold;
+            color: #4169E1;
+        }
+
+        .quiz-score {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .delete-student-btn {
+            background: linear-gradient(45deg, #FF6B6B, #FF5252);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .delete-student-btn:hover {
+            background: linear-gradient(45deg, #FF5252, #F44336);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .delete-quiz-btn {
+            background: linear-gradient(45deg, #FF9800, #FF6F00);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .delete-quiz-btn:hover {
+            background: linear-gradient(45deg, #FF6F00, #E65100);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .confirm-delete {
+            background: linear-gradient(45deg, #4CAF50, #45a049) !important;
+            animation: pulse 1s infinite;
+        }
+
+        .confirm-delete:hover {
+            background: linear-gradient(45deg, #45a049, #3d8b40) !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.5rem;
+            }
+            
+            .fruit {
+                font-size: 2.5rem;
+            }
+            
+            .answer-btn {
+                font-size: 1.5rem;
+                padding: 12px 20px;
+            }
+
+            .crying-sticker {
+                font-size: 4rem;
+            }
+
+            .drum-animation {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <main class="game-container">
+   <h1 class="game-title" id="gameTitle">🎓 Sistem Kuis Kelas 1 🎓</h1><!-- Login Selection -->
+   <div class="login-selection" id="loginSelection">
+    <h2 class="menu-title">Pilih Mode Masuk:</h2>
+    <div class="menu-buttons"><button class="menu-btn" onclick="showTeacherLogin()"> 👩‍🏫 Mode Guru 
+      <div class="menu-desc">
+       Lihat rekap hasil kuis siswa
+      </div></button> <button class="menu-btn" onclick="showStudentLogin()"> 👨‍🎓 Mode Siswa 
+      <div class="menu-desc">
+       Mulai mengerjakan kuis
+      </div></button>
+    </div>
+   </div><!-- Teacher Login -->
+   <div class="teacher-login hidden" id="teacherLogin">
+    <h2 class="menu-title">Login Guru</h2>
+    <div class="login-form"><label for="teacherName">Nama Guru:</label> <select id="teacherName" class="login-input"> <option value="">Pilih Nama Guru</option> <option value="YELMI PUTRI">YELMI PUTRI, S.Pd</option> </select> <button class="login-btn" onclick="teacherLogin()">Masuk</button> <button class="back-btn" onclick="backToLoginSelection()">← Kembali</button>
+    </div>
+   </div><!-- Student Login -->
+   <div class="student-login hidden" id="studentLogin">
+    <h2 class="menu-title">Login Siswa</h2>
+    <div class="login-form"><label for="studentName">Nama Siswa:</label> <select id="studentName" class="login-input"> <option value="">Pilih Nama Siswa</option> <option value="AZURA FATHAHIRA DANDRI">AZURA FATHAHIRA DANDRI</option> <option value="JINTANI FUJINA">JINTANI FUJINA</option> <option value="MUHAMMAD ATHAAR APRILIYO">MUHAMMAD ATHAAR APRILIYO</option> <option value="MUHAMMAD AL FATIH">MUHAMMAD AL FATIH</option> <option value="MUHAMMAD ABDUL ROZAQ">MUHAMMAD ABDUL ROZAQ</option> <option value="NOUREEN MIKAYLA">NOUREEN MIKAYLA</option> <option value="REFAN OKTAFIANDI">REFAN OKTAFIANDI</option> <option value="SALMA AQILA">SALMA AQILA</option> </select> <button class="login-btn" onclick="studentLogin()">Masuk</button> <button class="back-btn" onclick="backToLoginSelection()">← Kembali</button>
+    </div>
+   </div><!-- Teacher Dashboard -->
+   <div class="teacher-dashboard hidden" id="teacherDashboard">
+    <div class="teacher-info">
+     <p class="teacher-name">👩‍🏫 Wali Kelas: <span id="loggedTeacher">YELMI PUTRI, S.Pd</span></p>
+    </div>
+    <h2 class="menu-title">📊 Rekap Hasil Kuis Siswa</h2>
+    <div class="stats-summary" id="statsSummary">
+     <div class="stat-card">
+      <div class="stat-number" id="totalStudents">
+       0
+      </div>
+      <div class="stat-label">
+       Total Siswa Mengerjakan
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-number" id="avgScore">
+       0%
+      </div>
+      <div class="stat-label">
+       Rata-rata Nilai
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-number" id="mathQuizCount">
+       0
+      </div>
+      <div class="stat-label">
+       Kuis Matematika
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-number" id="animalQuizCount">
+       0
+      </div>
+      <div class="stat-label">
+       Kuis Hewan
+      </div>
+     </div>
+    </div><!-- Student Summary Section -->
+    <div class="student-summary" id="studentSummary">
+     <h3 style="color: #4169E1; text-align: center; margin-bottom: 20px;">📋 Rekap Per Siswa</h3>
+     <div class="student-cards" id="studentCards"><!-- Student cards will be populated here -->
+     </div>
+    </div>
+    <div class="results-table" id="resultsTable"><!-- Results will be populated here -->
+    </div><button class="back-btn" onclick="logout()">← Logout</button>
+   </div><!-- Student Menu -->
+   <div class="student-menu hidden" id="studentMenu">
+    <div class="student-info">
+     <p class="student-name">👨‍🎓 Siswa: <span id="loggedStudent"></span></p>
+    </div>
+    <p class="encouragement" id="encouragementText">Pilih jenis kuis yang ingin kamu kerjakan! 🌟</p>
+    <div class="menu-selection">
+     <h2 class="menu-title">Pilih Jenis Kuis:</h2>
+     <div class="menu-buttons"><button class="menu-btn" onclick="startMathQuiz()"> 🔢 Kuis Pengurangan 
+       <div class="menu-desc">
+        Belajar matematika dengan buah-buahan
+       </div></button> <button class="menu-btn" onclick="startAnimalQuiz()"> 🐾 Tebak Gambar Hewan 
+       <div class="menu-desc">
+        Kenali berbagai hewan lucu
+       </div></button>
+     </div>
+    </div><button class="back-btn" onclick="logout()">← Logout</button>
+   </div><!-- Game Area (hidden initially) -->
+   <div class="game-area hidden" id="gameArea">
+    <div class="score-board">
+     <div class="score-item">
+      <div class="score-label">
+       Soal ke-
+      </div>
+      <div class="score-value" id="questionNumber">
+       1
+      </div>
+     </div>
+     <div class="score-item">
+      <div class="score-label">
+       Benar
+      </div>
+      <div class="score-value" id="correctCount">
+       0
+      </div>
+     </div>
+     <div class="score-item">
+      <div class="score-label">
+       Total Soal
+      </div>
+      <div class="score-value" id="totalQuestions">
+       10
+      </div>
+     </div>
+    </div><button class="back-btn" id="backBtn" onclick="backToMenu()"> ← Kembali ke Menu </button>
+    <div class="question-area">
+     <div class="question-text" id="questionText"></div>
+     <div class="visual-area" id="visualArea"><!-- Content will be added here dynamically -->
+     </div>
+     <div class="answer-buttons" id="answerButtons"><!-- Answer buttons will be added here dynamically -->
+     </div>
+    </div>
+    <div class="feedback" id="feedback"></div><button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()"> Soal Berikutnya! 🚀 </button>
+   </div>
+  </main>
+  <script>
+        // Game state
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+        let gameQuestions = [];
+        let isAnswered = false;
+        let currentGameType = '';
+        let currentUser = '';
+        let userMode = ''; // 'teacher' or 'student'
+        let quizStartTime = null;
+        let allQuizResults = [];
+
+        // Fruit emojis for visual representation
+        const fruits = ['🍎', '🍊', '🍌', '🍇', '🍓', '🥝', '🍑', '🍒', '🥭', '🍍'];
+        
+        // Animal data for animal quiz
+        const animals = [
+            { emoji: '🐶', name: 'Anjing', sound: 'Guk guk!' },
+            { emoji: '🐱', name: 'Kucing', sound: 'Meong!' },
+            { emoji: '🐸', name: 'Katak', sound: 'Ribbit!' },
+            { emoji: '🐄', name: 'Sapi', sound: 'Moo!' },
+            { emoji: '🐷', name: 'Babi', sound: 'Oink!' },
+            { emoji: '🐵', name: 'Monyet', sound: 'Ook ook!' },
+            { emoji: '🐘', name: 'Gajah', sound: 'Pawoo!' },
+            { emoji: '🦁', name: 'Singa', sound: 'Roar!' },
+            { emoji: '🐯', name: 'Harimau', sound: 'Roar!' },
+            { emoji: '🐻', name: 'Beruang', sound: 'Grr!' },
+            { emoji: '🐰', name: 'Kelinci', sound: 'Hop hop!' },
+            { emoji: '🐼', name: 'Panda', sound: 'Nom nom!' },
+            { emoji: '🦒', name: 'Jerapah', sound: 'Hmm!' },
+            { emoji: '🐧', name: 'Penguin', sound: 'Squawk!' },
+            { emoji: '🐦', name: 'Burung', sound: 'Tweet!' }
+        ];
+        
+        // Positive feedback messages
+        const correctMessages = [
+            '🎉 Hebat sekali! Kamu benar!',
+            '⭐ Pintar! Jawaban yang tepat!',
+            '🌟 Luar biasa! Kamu memang jago!',
+            '🎊 Bagus banget! Terus semangat!',
+            '✨ Keren! Kamu sangat pintar!'
+        ];
+
+        const wrongMessages = [
+            '😢 Tidak apa-apa, coba lagi ya!',
+            '😔 Hampir benar! Semangat terus!',
+            '😿 Belajar itu proses, kamu pasti bisa!',
+            '😞 Jangan menyerah, coba sekali lagi!'
+        ];
+
+        // Configuration object for Element SDK
+        const defaultConfig = {
+            app_title: "🎓 Sistem Kuis Kelas 1 🎓",
+            teacher_name: "YELMI PUTRI",
+            primary_color: "#FF1493",
+            secondary_color: "#32CD32",
+            background_color: "#FFE5B4",
+            accent_color: "#FFD700",
+            text_color: "#8B4513"
+        };
+
+        // Login functions
+        function showTeacherLogin() {
+            document.getElementById('loginSelection').classList.add('hidden');
+            document.getElementById('teacherLogin').classList.remove('hidden');
+        }
+
+        function showStudentLogin() {
+            document.getElementById('loginSelection').classList.add('hidden');
+            document.getElementById('studentLogin').classList.remove('hidden');
+        }
+
+        function backToLoginSelection() {
+            document.getElementById('teacherLogin').classList.add('hidden');
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('loginSelection').classList.remove('hidden');
+        }
+
+        function teacherLogin() {
+            const teacherName = document.getElementById('teacherName').value;
+            if (!teacherName) {
+                showInlineMessage('Silakan pilih nama guru!', 'error');
+                return;
+            }
+            
+            currentUser = teacherName;
+            userMode = 'teacher';
+            document.getElementById('loggedTeacher').textContent = teacherName + ', S.Pd';
+            
+            console.log('🔍 DEBUG: Teacher logged in:', teacherName);
+            console.log('🔍 DEBUG: User mode set to:', userMode);
+            console.log('🔍 DEBUG: Current quiz results:', allQuizResults);
+            
+            document.getElementById('teacherLogin').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.remove('hidden');
+            
+            // Immediately update dashboard with existing data
+            if (allQuizResults && allQuizResults.length > 0) {
+                console.log('🔍 DEBUG: Loading dashboard with existing data');
+                updateDashboard(allQuizResults);
+            } else {
+                console.log('🔍 DEBUG: No existing data, showing empty dashboard');
+                updateDashboard([]);
+            }
+        }
+
+        // Inline message function to replace alert
+        function showInlineMessage(message, type = 'info') {
+            // Remove existing message if any
+            const existingMessage = document.querySelector('.inline-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'inline-message';
+            messageDiv.textContent = message;
+            messageDiv.style.cssText = `
+                padding: 10px 15px;
+                margin: 10px 0;
+                border-radius: 8px;
+                font-weight: bold;
+                text-align: center;
+                background: ${type === 'error' ? '#FFE5E5' : '#E5F5FF'};
+                color: ${type === 'error' ? '#D32F2F' : '#1976D2'};
+                border: 2px solid ${type === 'error' ? '#F44336' : '#2196F3'};
+            `;
+            
+            // Insert message before the form
+            const activeForm = document.querySelector('.login-form');
+            if (activeForm) {
+                activeForm.insertBefore(messageDiv, activeForm.firstChild);
+                
+                // Auto remove after 3 seconds
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.remove();
+                    }
+                }, 3000);
+            }
+        }
+
+        function studentLogin() {
+            const studentName = document.getElementById('studentName').value;
+            if (!studentName) {
+                showInlineMessage('Silakan pilih nama siswa!', 'error');
+                return;
+            }
+            
+            currentUser = studentName;
+            userMode = 'student';
+            document.getElementById('loggedStudent').textContent = studentName;
+            
+            console.log('🔍 DEBUG: Student logged in:', studentName);
+            console.log('🔍 DEBUG: User mode set to:', userMode);
+            
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('studentMenu').classList.remove('hidden');
+        }
+
+        function logout() {
+            currentUser = '';
+            userMode = '';
+            
+            // Hide all screens
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('studentMenu').classList.add('hidden');
+            document.getElementById('gameArea').classList.add('hidden');
+            
+            // Show login selection
+            document.getElementById('loginSelection').classList.remove('hidden');
+            
+            // Reset forms
+            document.getElementById('teacherName').value = '';
+            document.getElementById('studentName').value = '';
+            
+            // Reset game state
+            currentQuestion = 0;
+            correctAnswers = 0;
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        // Menu functions
+        function startMathQuiz() {
+            if (userMode !== 'student') return;
+            
+            currentGameType = 'math';
+            quizStartTime = new Date();
+            
+            document.getElementById('studentMenu').classList.add('hidden');
+            document.getElementById('gameArea').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+            document.getElementById('totalQuestions').textContent = '10';
+            generateMathQuestions();
+            displayQuestion();
+        }
+
+        function startAnimalQuiz() {
+            if (userMode !== 'student') return;
+            
+            currentGameType = 'animal';
+            quizStartTime = new Date();
+            
+            document.getElementById('studentMenu').classList.add('hidden');
+            document.getElementById('gameArea').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+            document.getElementById('totalQuestions').textContent = '10';
+            generateAnimalQuestions();
+            displayQuestion();
+        }
+
+        function backToMenu() {
+            if (userMode === 'student') {
+                document.getElementById('studentMenu').classList.remove('hidden');
+            }
+            document.getElementById('gameArea').classList.add('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('nextBtn').classList.add('hidden');
+            currentQuestion = 0;
+            correctAnswers = 0;
+            document.getElementById('correctCount').textContent = '0';
+        }
+
+        // Generate math questions
+        function generateMathQuestions() {
+            gameQuestions = [];
+            for (let i = 0; i < 10; i++) {
+                let num1, num2;
+                do {
+                    num1 = Math.floor(Math.random() * 9) + 2; // 2-10
+                    num2 = Math.floor(Math.random() * (num1 - 1)) + 1; // 1 to num1-1
+                } while (num1 - num2 < 0 || num1 - num2 > 10);
+                
+                const correctAnswer = num1 - num2;
+                const wrongAnswers = [];
+                
+                // Generate 2 wrong answers
+                while (wrongAnswers.length < 2) {
+                    let wrong = Math.floor(Math.random() * 11);
+                    if (wrong !== correctAnswer && !wrongAnswers.includes(wrong)) {
+                        wrongAnswers.push(wrong);
+                    }
+                }
+                
+                gameQuestions.push({
+                    type: 'math',
+                    num1: num1,
+                    num2: num2,
+                    correct: correctAnswer,
+                    options: [correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5)
+                });
+            }
+        }
+
+        // Generate animal questions
+        function generateAnimalQuestions() {
+            gameQuestions = [];
+            const shuffledAnimals = [...animals].sort(() => Math.random() - 0.5);
+            
+            for (let i = 0; i < 10; i++) {
+                const correctAnimal = shuffledAnimals[i];
+                const wrongAnimals = animals.filter(animal => animal.name !== correctAnimal.name)
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 2);
+                
+                const options = [correctAnimal.name, ...wrongAnimals.map(a => a.name)]
+                    .sort(() => Math.random() - 0.5);
+                
+                gameQuestions.push({
+                    type: 'animal',
+                    animal: correctAnimal,
+                    correct: correctAnimal.name,
+                    options: options
+                });
+            }
+        }
+
+        // Display current question
+        function displayQuestion() {
+            const question = gameQuestions[currentQuestion];
+            const questionText = document.getElementById('questionText');
+            const visualArea = document.getElementById('visualArea');
+            const answerButtons = document.getElementById('answerButtons');
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Update question number
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            // Clear previous content
+            visualArea.innerHTML = '';
+            answerButtons.innerHTML = '';
+            
+            if (question.type === 'math') {
+                // Math question display
+                questionText.textContent = `Berapa hasil dari ${question.num1} - ${question.num2}?`;
+                
+                const selectedFruit = fruits[currentQuestion % fruits.length];
+                
+                // Add initial fruits
+                for (let i = 0; i < question.num1; i++) {
+                    const fruit = document.createElement('span');
+                    fruit.className = 'fruit';
+                    fruit.textContent = selectedFruit;
+                    fruit.id = `fruit-${i}`;
+                    visualArea.appendChild(fruit);
+                }
+                
+                // Add minus sign
+                const minusSign = document.createElement('span');
+                minusSign.className = 'minus-sign';
+                minusSign.textContent = '−';
+                visualArea.appendChild(minusSign);
+                
+                // Add fruits to be removed
+                for (let i = 0; i < question.num2; i++) {
+                    const fruit = document.createElement('span');
+                    fruit.className = 'fruit';
+                    fruit.textContent = selectedFruit;
+                    fruit.style.opacity = '0.5';
+                    fruit.style.textDecoration = 'line-through';
+                    visualArea.appendChild(fruit);
+                }
+                
+            } else if (question.type === 'animal') {
+                // Animal question display
+                questionText.textContent = `Hewan apakah ini?`;
+                
+                // Add animal emoji
+                const animalEmoji = document.createElement('div');
+                animalEmoji.className = 'animal-emoji';
+                animalEmoji.textContent = question.animal.emoji;
+                visualArea.appendChild(animalEmoji);
+                
+                // Add sound effect text
+                const soundText = document.createElement('div');
+                soundText.style.fontSize = '1.5rem';
+                soundText.style.color = '#FF6347';
+                soundText.style.fontWeight = 'bold';
+                soundText.style.marginTop = '10px';
+                soundText.textContent = `Suaranya: "${question.animal.sound}"`;
+                visualArea.appendChild(soundText);
+            }
+            
+            // Create answer buttons
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option, question.correct, button);
+                answerButtons.appendChild(button);
+            });
+            
+            // Reset feedback and next button
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            nextBtn.classList.add('hidden');
+            isAnswered = false;
+        }
+
+        // Create sound effect visual
+        function createSoundEffect(text, container) {
+            const soundEffect = document.createElement('span');
+            soundEffect.className = 'sound-effect';
+            soundEffect.textContent = text;
+            soundEffect.style.left = Math.random() * 200 + 'px';
+            soundEffect.style.top = Math.random() * 100 + 'px';
+            container.style.position = 'relative';
+            container.appendChild(soundEffect);
+            
+            setTimeout(() => {
+                if (soundEffect.parentNode) {
+                    soundEffect.parentNode.removeChild(soundEffect);
+                }
+            }, 1000);
+        }
+
+        // Check answer
+        function checkAnswer(selected, correct, button) {
+            if (isAnswered) return;
+            
+            isAnswered = true;
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+            const buttons = document.querySelectorAll('.answer-btn');
+            const questionArea = document.querySelector('.question-area');
+            
+            // Disable all buttons
+            buttons.forEach(btn => btn.style.pointerEvents = 'none');
+            
+            if (selected === correct) {
+                button.classList.add('correct');
+                feedback.textContent = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+                feedback.className = 'feedback correct';
+                correctAnswers++;
+                document.getElementById('correctCount').textContent = correctAnswers;
+                
+                // Add drum animation
+                const drumAnimation = document.createElement('span');
+                drumAnimation.className = 'drum-animation';
+                drumAnimation.textContent = '🥁';
+                feedback.appendChild(drumAnimation);
+                
+                // Add clapping hands animation
+                const clappingHands = document.createElement('span');
+                clappingHands.className = 'clapping-hands';
+                clappingHands.textContent = '👏';
+                feedback.appendChild(clappingHands);
+                
+                // Add celebration emojis
+                const celebration = document.createElement('span');
+                celebration.className = 'celebration-emoji';
+                celebration.textContent = '🎉';
+                feedback.appendChild(celebration);
+                
+                // Add drum sound effects
+                setTimeout(() => createSoundEffect('DUM!', questionArea), 100);
+                setTimeout(() => createSoundEffect('TAK!', questionArea), 200);
+                setTimeout(() => createSoundEffect('DUM!', questionArea), 300);
+                setTimeout(() => createSoundEffect('TAK!', questionArea), 400);
+                setTimeout(() => createSoundEffect('DUM TAK!', questionArea), 500);
+                setTimeout(() => createSoundEffect('YEAY!', questionArea), 700);
+                
+            } else {
+                button.classList.add('wrong');
+                feedback.textContent = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+                feedback.className = 'feedback wrong';
+                
+                // Add big crying sticker
+                const cryingSticker = document.createElement('span');
+                cryingSticker.className = 'crying-sticker';
+                cryingSticker.textContent = '😭';
+                feedback.appendChild(cryingSticker);
+                
+                // Add more crying emojis
+                const sadFace = document.createElement('span');
+                sadFace.style.fontSize = '4rem';
+                sadFace.style.margin = '0 10px';
+                sadFace.textContent = '😢';
+                feedback.appendChild(sadFace);
+                
+                // Add sad sound effects
+                setTimeout(() => createSoundEffect('Huhu...', questionArea), 200);
+                setTimeout(() => createSoundEffect('😿', questionArea), 600);
+                setTimeout(() => createSoundEffect('Tektok...', questionArea), 800);
+                
+                // Highlight correct answer
+                buttons.forEach(btn => {
+                    if (parseInt(btn.textContent) === correct) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Show next button or finish game
+            setTimeout(() => {
+                if (currentQuestion < gameQuestions.length - 1) {
+                    nextBtn.classList.remove('hidden');
+                } else {
+                    finishGame();
+                }
+            }, 2000);
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestion++;
+            displayQuestion();
+        }
+
+        // Finish game
+        async function finishGame() {
+            const feedback = document.getElementById('feedback');
+            const percentage = Math.round((correctAnswers / gameQuestions.length) * 100);
+            const wrongAnswers = gameQuestions.length - correctAnswers;
+            
+            // Show loading state
+            feedback.innerHTML = '💾 Menyimpan hasil kuis...';
+            feedback.className = 'feedback';
+            
+            // Save quiz result to database - ALWAYS save when student completes quiz
+            if (userMode === 'student' && currentUser) {
+                const quizResult = {
+                    student_name: currentUser,
+                    quiz_type: currentGameType === 'math' ? 'Kuis Pengurangan' : 'Tebak Gambar Hewan',
+                    score: correctAnswers,
+                    wrong_answers: wrongAnswers,
+                    total_questions: gameQuestions.length,
+                    percentage: percentage,
+                    completion_time: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('id-ID')
+                };
+                
+                console.log('🔍 DEBUG: Attempting to save quiz result:', quizResult);
+                console.log('🔍 DEBUG: User mode:', userMode, 'Current user:', currentUser);
+                console.log('🔍 DEBUG: Data SDK available:', !!window.dataSdk);
+                
+                if (window.dataSdk) {
+                    try {
+                        const result = await window.dataSdk.create(quizResult);
+                        console.log('🔍 DEBUG: Save result:', result);
+                        
+                        if (!result.isOk) {
+                            console.error('❌ Failed to save quiz result:', result.error);
+                            feedback.innerHTML = `❌ Gagal menyimpan hasil: ${result.error?.message || 'Error tidak diketahui'}`;
+                            feedback.className = 'feedback wrong';
+                            return;
+                        } else {
+                            console.log('✅ Quiz result saved successfully to Canva Sheet!');
+                            feedback.innerHTML = '✅ Hasil kuis berhasil disimpan ke Canva Sheet!';
+                            feedback.className = 'feedback correct';
+                            
+                            // Show success for 2 seconds before showing final score
+                            setTimeout(() => {
+                                showFinalScore(percentage, correctAnswers);
+                            }, 2000);
+                            return;
+                        }
+                    } catch (error) {
+                        console.error('❌ Exception during save:', error);
+                        feedback.innerHTML = `❌ Error saat menyimpan: ${error.message}`;
+                        feedback.className = 'feedback wrong';
+                        return;
+                    }
+                } else {
+                    console.error('❌ Data SDK not available');
+                    feedback.innerHTML = '❌ Sistem penyimpanan tidak tersedia';
+                    feedback.className = 'feedback wrong';
+                    return;
+                }
+            }
+            
+            // If not student mode or no user, just show final score
+            showFinalScore(percentage, correctAnswers);
+        }
+        
+        function showFinalScore(percentage, correctAnswers) {
+            const feedback = document.getElementById('feedback');
+            
+            let message = '';
+            if (percentage >= 80) {
+                message = `🏆 Luar biasa! Kamu mendapat ${correctAnswers}/${gameQuestions.length} benar! Kamu sangat pintar! 🌟`;
+            } else if (percentage >= 60) {
+                message = `👏 Bagus! Kamu mendapat ${correctAnswers}/${gameQuestions.length} benar! Terus berlatih ya! 💪`;
+            } else {
+                message = `🤗 Kamu mendapat ${correctAnswers}/${gameQuestions.length} benar. Jangan menyerah, terus belajar! 📚`;
+            }
+            
+            feedback.innerHTML = message;
+            feedback.className = 'feedback correct';
+            
+            // Add restart button
+            const restartBtn = document.createElement('button');
+            restartBtn.className = 'next-btn';
+            restartBtn.textContent = 'Main Lagi! 🔄';
+            restartBtn.onclick = restartGame;
+            restartBtn.style.marginTop = '20px';
+            feedback.appendChild(restartBtn);
+        }
+
+        // Teacher dashboard functions
+        async function loadTeacherDashboard() {
+            // Dashboard will be updated via onDataChanged when data loads
+        }
+
+        function updateDashboard(data) {
+            // Update statistics
+            const totalStudents = new Set(data.map(result => result.student_name)).size;
+            const mathQuizCount = data.filter(result => result.quiz_type === 'Kuis Pengurangan').length;
+            const animalQuizCount = data.filter(result => result.quiz_type === 'Tebak Gambar Hewan').length;
+            
+            let avgScore = 0;
+            if (data.length > 0) {
+                const totalScore = data.reduce((sum, result) => {
+                    const percentage = result.percentage || Math.round((result.score / result.total_questions) * 100);
+                    return sum + percentage;
+                }, 0);
+                avgScore = Math.round(totalScore / data.length);
+            }
+            
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('avgScore').textContent = avgScore + '%';
+            document.getElementById('mathQuizCount').textContent = mathQuizCount;
+            document.getElementById('animalQuizCount').textContent = animalQuizCount;
+            
+            // Update student summary cards
+            updateStudentSummary(data);
+            
+            // Update results table
+            updateResultsTable(data);
+        }
+
+        function updateStudentSummary(data) {
+            const studentCards = document.getElementById('studentCards');
+            
+            if (data.length === 0) {
+                studentCards.innerHTML = '<div class="no-data">Belum ada data kuis siswa 📝</div>';
+                return;
+            }
+            
+            // Group data by student
+            const studentData = {};
+            data.forEach(result => {
+                if (!studentData[result.student_name]) {
+                    studentData[result.student_name] = [];
+                }
+                studentData[result.student_name].push(result);
+            });
+            
+            let cardsHTML = '';
+            Object.keys(studentData).sort().forEach(studentName => {
+                const attempts = studentData[studentName];
+                const totalAttempts = attempts.length;
+                const totalCorrect = attempts.reduce((sum, attempt) => sum + attempt.score, 0);
+                const totalWrong = attempts.reduce((sum, attempt) => sum + (attempt.wrong_answers || (attempt.total_questions - attempt.score)), 0);
+                const avgPercentage = Math.round(attempts.reduce((sum, attempt) => {
+                    const percentage = attempt.percentage || Math.round((attempt.score / attempt.total_questions) * 100);
+                    return sum + percentage;
+                }, 0) / totalAttempts);
+                
+                cardsHTML += `
+                    <div class="student-card">
+                        <div class="student-card-name">
+                            👨‍🎓 ${studentName}
+                            ${totalAttempts > 0 ? `<button class="delete-student-btn" onclick="deleteStudentResults('${studentName}')" title="Hapus semua hasil kuis siswa ini">🗑️ Hapus Semua</button>` : ''}
+                        </div>
+                        <div class="student-stats">
+                            <div class="student-stat">
+                                <div class="student-stat-number" style="color: #32CD32;">✅ ${totalCorrect}</div>
+                                <div class="student-stat-label">Total Benar</div>
+                            </div>
+                            <div class="student-stat">
+                                <div class="student-stat-number" style="color: #FF6347;">❌ ${totalWrong}</div>
+                                <div class="student-stat-label">Total Salah</div>
+                            </div>
+                            <div class="student-stat">
+                                <div class="student-stat-number" style="color: #4169E1;">${totalAttempts}</div>
+                                <div class="student-stat-label">Kuis Dikerjakan</div>
+                            </div>
+                            <div class="student-stat">
+                                <div class="student-stat-number" style="color: #FF1493;">${avgPercentage}%</div>
+                                <div class="student-stat-label">Rata-rata Nilai</div>
+                            </div>
+                        </div>
+                        <div class="quiz-attempts">
+                `;
+                
+                // Sort attempts by date (newest first)
+                attempts.sort((a, b) => new Date(b.completion_time) - new Date(a.completion_time));
+                
+                attempts.forEach(attempt => {
+                    const percentage = attempt.percentage || Math.round((attempt.score / attempt.total_questions) * 100);
+                    const wrongAnswers = attempt.wrong_answers || (attempt.total_questions - attempt.score);
+                    let scoreClass = 'score-fair';
+                    if (percentage >= 80) scoreClass = 'score-excellent';
+                    else if (percentage >= 60) scoreClass = 'score-good';
+                    
+                    cardsHTML += `
+                        <div class="quiz-attempt">
+                            <div class="quiz-info">
+                                <div class="quiz-type">${attempt.quiz_type}</div>
+                                <div class="quiz-score">
+                                    <span style="color: #32CD32; font-weight: bold;">✅${attempt.score}</span>
+                                    <span style="color: #FF6347; font-weight: bold;">❌${wrongAnswers}</span>
+                                    <span class="score-badge ${scoreClass}">${percentage}%</span>
+                                </div>
+                            </div>
+                            <button class="delete-quiz-btn" onclick="deleteQuizResult('${attempt.__backendId}')" title="Hapus hasil kuis ini">🗑️</button>
+                        </div>
+                    `;
+                });
+                
+                cardsHTML += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            studentCards.innerHTML = cardsHTML;
+        }
+
+        function updateResultsTable(data) {
+            const resultsTable = document.getElementById('resultsTable');
+            
+            // Daftar lengkap siswa kelas 1
+            const allStudents = [
+                'AZURA FATHAHIRA DANDRI',
+                'JINTANI FUJINA', 
+                'MUHAMMAD ATHAAR APRILIYO',
+                'MUHAMMAD AL FATIH',
+                'MUHAMMAD ABDUL ROZAQ',
+                'NOUREEN MIKAYLA',
+                'REFAN OKTAFIANDI',
+                'SALMA AQILA'
+            ];
+            
+            // Buat tabel komprehensif untuk semua siswa
+            let tableHTML = `
+                <h3 style="color: #4169E1; text-align: center; margin-bottom: 20px;">📊 Tabel Rekap Lengkap Siswa Kelas 1</h3>
+                <div class="comprehensive-table">
+                    <div class="table-header">
+                        <div>No</div>
+                        <div>Nama Siswa</div>
+                        <div>Kuis Matematika</div>
+                        <div>Kuis Hewan</div>
+                        <div>Total Benar</div>
+                        <div>Total Salah</div>
+                        <div>Rata-rata Nilai</div>
+                        <div>Status</div>
+                    </div>
+            `;
+            
+            allStudents.forEach((studentName, index) => {
+                // Filter data untuk siswa ini
+                const studentResults = data.filter(result => result.student_name === studentName);
+                
+                let mathResults = studentResults.filter(r => r.quiz_type === 'Kuis Pengurangan');
+                let animalResults = studentResults.filter(r => r.quiz_type === 'Tebak Gambar Hewan');
+                
+                // Hitung statistik
+                let totalCorrect = studentResults.reduce((sum, r) => sum + r.score, 0);
+                let totalWrong = studentResults.reduce((sum, r) => sum + (r.wrong_answers || (r.total_questions - r.score)), 0);
+                let avgPercentage = 0;
+                
+                if (studentResults.length > 0) {
+                    avgPercentage = Math.round(studentResults.reduce((sum, r) => {
+                        const percentage = r.percentage || Math.round((r.score / r.total_questions) * 100);
+                        return sum + percentage;
+                    }, 0) / studentResults.length);
+                }
+                
+                // Status dan badge
+                let statusText = 'Belum Mengerjakan';
+                let statusClass = 'score-fair';
+                let statusIcon = '⏳';
+                
+                if (studentResults.length > 0) {
+                    if (avgPercentage >= 80) {
+                        statusText = 'Sangat Baik';
+                        statusClass = 'score-excellent';
+                        statusIcon = '🏆';
+                    } else if (avgPercentage >= 60) {
+                        statusText = 'Baik';
+                        statusClass = 'score-good';
+                        statusIcon = '👍';
+                    } else {
+                        statusText = 'Perlu Bimbingan';
+                        statusClass = 'score-fair';
+                        statusIcon = '📚';
+                    }
+                }
+                
+                // Format hasil kuis
+                let mathDisplay = mathResults.length > 0 ? 
+                    `${mathResults.length} kuis (${mathResults.reduce((sum, r) => sum + r.score, 0)}/${mathResults.reduce((sum, r) => sum + r.total_questions, 0)})` : 
+                    'Belum dikerjakan';
+                    
+                let animalDisplay = animalResults.length > 0 ? 
+                    `${animalResults.length} kuis (${animalResults.reduce((sum, r) => sum + r.score, 0)}/${animalResults.reduce((sum, r) => sum + r.total_questions, 0)})` : 
+                    'Belum dikerjakan';
+                
+                tableHTML += `
+                    <div class="table-row ${studentResults.length === 0 ? 'no-data-row' : ''}">
+                        <div><strong>${index + 1}</strong></div>
+                        <div><strong>${studentName}</strong></div>
+                        <div>${mathDisplay}</div>
+                        <div>${animalDisplay}</div>
+                        <div style="color: #32CD32; font-weight: bold;">${totalCorrect > 0 ? '✅ ' + totalCorrect : '-'}</div>
+                        <div style="color: #FF6347; font-weight: bold;">${totalWrong > 0 ? '❌ ' + totalWrong : '-'}</div>
+                        <div>${avgPercentage > 0 ? avgPercentage + '%' : '-'}</div>
+                        <div><span class="score-badge ${statusClass}">${statusIcon} ${statusText}</span></div>
+                    </div>
+                `;
+            });
+            
+            tableHTML += '</div>';
+            
+            // Tambahkan tabel detail hasil kuis jika ada data
+            if (data.length > 0) {
+                const sortedData = [...data].sort((a, b) => new Date(b.completion_time) - new Date(a.completion_time));
+                
+                tableHTML += `
+                    <h3 style="color: #4169E1; text-align: center; margin: 30px 0 20px 0;">📝 Detail Hasil Kuis Terbaru</h3>
+                    <div class="detail-table">
+                        <div class="table-header">
+                            <div>Nama Siswa</div>
+                            <div>Jenis Kuis</div>
+                            <div>Benar</div>
+                            <div>Salah</div>
+                            <div>Nilai</div>
+                            <div>Tanggal</div>
+                        </div>
+                `;
+                
+                sortedData.forEach(result => {
+                    const percentage = result.percentage || Math.round((result.score / result.total_questions) * 100);
+                    const wrongAnswers = result.wrong_answers || (result.total_questions - result.score);
+                    let scoreClass = 'score-fair';
+                    if (percentage >= 80) scoreClass = 'score-excellent';
+                    else if (percentage >= 60) scoreClass = 'score-good';
+                    
+                    tableHTML += `
+                        <div class="table-row">
+                            <div><strong>${result.student_name}</strong></div>
+                            <div>${result.quiz_type}</div>
+                            <div style="color: #32CD32; font-weight: bold;">✅ ${result.score}</div>
+                            <div style="color: #FF6347; font-weight: bold;">❌ ${wrongAnswers}</div>
+                            <div><span class="score-badge ${scoreClass}">${percentage}%</span></div>
+                            <div>${result.date}</div>
+                        </div>
+                    `;
+                });
+                
+                tableHTML += '</div>';
+            }
+            
+            resultsTable.innerHTML = tableHTML;
+        }
+
+        // Data SDK handler
+        const dataHandler = {
+            onDataChanged(data) {
+                console.log('🔍 DEBUG: Data changed received:', data);
+                console.log('🔍 DEBUG: Data length:', data.length);
+                console.log('🔍 DEBUG: Current user mode:', userMode);
+                
+                allQuizResults = data;
+                if (userMode === 'teacher') {
+                    console.log('🔍 DEBUG: Updating teacher dashboard with data');
+                    updateDashboard(data);
+                } else {
+                    console.log('🔍 DEBUG: Not in teacher mode, skipping dashboard update');
+                }
+            }
+        };
+
+        // Restart game
+        function restartGame() {
+            currentQuestion = 0;
+            correctAnswers = 0;
+            document.getElementById('correctCount').textContent = '0';
+            
+            if (currentGameType === 'math') {
+                generateMathQuestions();
+            } else if (currentGameType === 'animal') {
+                generateAnimalQuestions();
+            }
+            
+            displayQuestion();
+        }
+
+        // Element SDK implementation
+        async function render(config) {
+            const appTitle = document.getElementById('gameTitle');
+            const teacherNameElements = document.querySelectorAll('#loggedTeacher');
+            
+            if (appTitle) {
+                appTitle.textContent = config.app_title || defaultConfig.app_title;
+                appTitle.style.color = config.primary_color || defaultConfig.primary_color;
+            }
+            
+            // Update teacher name in dropdown and display
+            const teacherSelect = document.getElementById('teacherName');
+            if (teacherSelect) {
+                const option = teacherSelect.querySelector('option[value="YELMI PUTRI"]');
+                if (option) {
+                    option.textContent = (config.teacher_name || defaultConfig.teacher_name) + ', S.Pd';
+                }
+            }
+            
+            teacherNameElements.forEach(element => {
+                element.textContent = (config.teacher_name || defaultConfig.teacher_name) + ', S.Pd';
+            });
+            
+            // Apply colors to various elements
+            const gameContainer = document.querySelector('.game-container');
+            if (gameContainer) {
+                gameContainer.style.borderColor = config.primary_color || defaultConfig.primary_color;
+            }
+            
+            const questionArea = document.querySelector('.question-area');
+            if (questionArea) {
+                questionArea.style.borderColor = config.accent_color || defaultConfig.accent_color;
+            }
+            
+            const questionText = document.querySelector('.question-text');
+            if (questionText) {
+                questionText.style.color = config.text_color || defaultConfig.text_color;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            window.elementSdk.setConfig({ primary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            window.elementSdk.setConfig({ secondary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            window.elementSdk.setConfig({ accent_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["app_title", config.app_title || defaultConfig.app_title],
+                ["teacher_name", config.teacher_name || defaultConfig.teacher_name]
+            ]);
+        }
+
+        // Delete functions
+        async function deleteQuizResult(backendId) {
+            if (!window.dataSdk || !backendId) {
+                showDeleteMessage('❌ Tidak dapat menghapus data', 'error');
+                return;
+            }
+            
+            // Find the quiz result to delete
+            const quizToDelete = allQuizResults.find(quiz => quiz.__backendId === backendId);
+            if (!quizToDelete) {
+                showDeleteMessage('❌ Data kuis tidak ditemukan', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const deleteBtn = document.querySelector(`button[onclick="deleteQuizResult('${backendId}')"]`);
+            if (deleteBtn) {
+                deleteBtn.textContent = '⏳';
+                deleteBtn.disabled = true;
+            }
+            
+            try {
+                console.log('🔍 DEBUG: Deleting quiz result:', quizToDelete);
+                const result = await window.dataSdk.delete(quizToDelete);
+                
+                if (result.isOk) {
+                    console.log('✅ Quiz result deleted successfully');
+                    showDeleteMessage(`✅ Hasil kuis ${quizToDelete.student_name} berhasil dihapus!`, 'success');
+                } else {
+                    console.error('❌ Failed to delete quiz result:', result.error);
+                    showDeleteMessage(`❌ Gagal menghapus: ${result.error?.message || 'Error tidak diketahui'}`, 'error');
+                    
+                    // Restore button if failed
+                    if (deleteBtn) {
+                        deleteBtn.textContent = '🗑️';
+                        deleteBtn.disabled = false;
+                    }
+                }
+            } catch (error) {
+                console.error('❌ Exception during delete:', error);
+                showDeleteMessage(`❌ Error: ${error.message}`, 'error');
+                
+                // Restore button if failed
+                if (deleteBtn) {
+                    deleteBtn.textContent = '🗑️';
+                    deleteBtn.disabled = false;
+                }
+            }
+        }
+
+        async function deleteStudentResults(studentName) {
+            if (!window.dataSdk || !studentName) {
+                showDeleteMessage('❌ Tidak dapat menghapus data', 'error');
+                return;
+            }
+            
+            // Find all quiz results for this student
+            const studentQuizzes = allQuizResults.filter(quiz => quiz.student_name === studentName);
+            if (studentQuizzes.length === 0) {
+                showDeleteMessage('❌ Tidak ada data kuis untuk siswa ini', 'error');
+                return;
+            }
+            
+            // Show confirmation with two-step process
+            const deleteBtn = document.querySelector(`button[onclick="deleteStudentResults('${studentName}')"]`);
+            if (!deleteBtn) return;
+            
+            if (!deleteBtn.classList.contains('confirm-delete')) {
+                // First click - show confirmation
+                deleteBtn.textContent = '✅ Konfirmasi Hapus?';
+                deleteBtn.classList.add('confirm-delete');
+                deleteBtn.title = 'Klik sekali lagi untuk menghapus semua hasil kuis siswa ini';
+                
+                // Reset after 3 seconds if not clicked again
+                setTimeout(() => {
+                    if (deleteBtn.classList.contains('confirm-delete')) {
+                        deleteBtn.textContent = '🗑️ Hapus Semua';
+                        deleteBtn.classList.remove('confirm-delete');
+                        deleteBtn.title = 'Hapus semua hasil kuis siswa ini';
+                    }
+                }, 3000);
+                return;
+            }
+            
+            // Second click - proceed with deletion
+            deleteBtn.textContent = '⏳ Menghapus...';
+            deleteBtn.disabled = true;
+            deleteBtn.classList.remove('confirm-delete');
+            
+            let deletedCount = 0;
+            let failedCount = 0;
+            
+            try {
+                // Delete all quiz results for this student
+                for (const quiz of studentQuizzes) {
+                    try {
+                        console.log('🔍 DEBUG: Deleting quiz for student:', studentName, quiz);
+                        const result = await window.dataSdk.delete(quiz);
+                        
+                        if (result.isOk) {
+                            deletedCount++;
+                        } else {
+                            failedCount++;
+                            console.error('❌ Failed to delete quiz:', result.error);
+                        }
+                    } catch (error) {
+                        failedCount++;
+                        console.error('❌ Exception during delete:', error);
+                    }
+                }
+                
+                // Show result message
+                if (deletedCount > 0 && failedCount === 0) {
+                    showDeleteMessage(`✅ Berhasil menghapus ${deletedCount} hasil kuis ${studentName}!`, 'success');
+                } else if (deletedCount > 0 && failedCount > 0) {
+                    showDeleteMessage(`⚠️ Berhasil menghapus ${deletedCount} dari ${studentQuizzes.length} hasil kuis ${studentName}`, 'warning');
+                } else {
+                    showDeleteMessage(`❌ Gagal menghapus hasil kuis ${studentName}`, 'error');
+                }
+                
+            } catch (error) {
+                console.error('❌ Exception during bulk delete:', error);
+                showDeleteMessage(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        function showDeleteMessage(message, type = 'info') {
+            // Remove existing message if any
+            const existingMessage = document.querySelector('.delete-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'delete-message';
+            messageDiv.textContent = message;
+            
+            let bgColor, textColor, borderColor;
+            switch (type) {
+                case 'success':
+                    bgColor = '#E8F5E8';
+                    textColor = '#2E7D32';
+                    borderColor = '#4CAF50';
+                    break;
+                case 'error':
+                    bgColor = '#FFE5E5';
+                    textColor = '#D32F2F';
+                    borderColor = '#F44336';
+                    break;
+                case 'warning':
+                    bgColor = '#FFF3E0';
+                    textColor = '#F57C00';
+                    borderColor = '#FF9800';
+                    break;
+                default:
+                    bgColor = '#E5F5FF';
+                    textColor = '#1976D2';
+                    borderColor = '#2196F3';
+            }
+            
+            messageDiv.style.cssText = `
+                padding: 12px 20px;
+                margin: 15px 0;
+                border-radius: 10px;
+                font-weight: bold;
+                text-align: center;
+                background: ${bgColor};
+                color: ${textColor};
+                border: 2px solid ${borderColor};
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            // Insert message at the top of teacher dashboard
+            const teacherDashboard = document.getElementById('teacherDashboard');
+            if (teacherDashboard) {
+                const teacherInfo = teacherDashboard.querySelector('.teacher-info');
+                if (teacherInfo) {
+                    teacherInfo.insertAdjacentElement('afterend', messageDiv);
+                } else {
+                    teacherDashboard.insertBefore(messageDiv, teacherDashboard.firstChild);
+                }
+                
+                // Auto remove after 4 seconds
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.style.animation = 'slideOut 0.3s ease-in';
+                        setTimeout(() => messageDiv.remove(), 300);
+                    }
+                }, 4000);
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Show login selection by default
+            document.getElementById('loginSelection').classList.remove('hidden');
+            document.getElementById('gameArea').classList.add('hidden');
+            
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error('Failed to initialize data SDK:', initResult.error);
+                }
+            }
+            
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    render,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f8536a60e8fd7d',t:'MTc2MDYyNTc3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
