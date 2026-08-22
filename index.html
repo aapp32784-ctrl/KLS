@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="id" class="h-full w-full overflow-hidden">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cetak KTP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cetak KTP FM</title>
+    <!-- Favicon Aplikasi -->
+    <link rel="icon" type="image/png" href="https://iili.io/CZ40WMb.th.png">
+    <link rel="apple-touch-icon" href="https://iili.io/CZ40WMb.th.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Standar Ukuran KTP: 85.6mm x 53.98mm */
+        /* Standar Ukuran KTP Presisi: 85.6mm x 53.98mm */
         :root {
             --ktp-width: 85.6mm;
             --ktp-height: 53.98mm;
@@ -14,19 +17,19 @@
             --paper-height: 297mm; /* Default A4 */
         }
 
-        /* Class untuk mode Legal */
-        .mode-legal {
+        /* Class untuk mode F4 / Folio Standar Indonesia (215.9mm x 330mm) */
+        .mode-f4 {
             --paper-width: 215.9mm;
-            --paper-height: 355.6mm;
+            --paper-height: 330mm;
         }
 
-        /* Custom Scrollbar for sleek App Workspace look */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(11, 19, 41, 0.8);
         }
         ::-webkit-scrollbar-thumb {
             background: rgba(59, 130, 246, 0.4);
@@ -37,19 +40,27 @@
         }
 
         @media screen {
+            html, body {
+                height: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+            }
             body {
-                background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #172554 100%);
+                background: linear-gradient(135deg, #070c18 0%, #0f172a 40%, #1e3a8a 80%, #0f172a 100%);
             }
             .preview-page {
                 background: white;
-                box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 25px rgba(59, 130, 246, 0.2);
-                margin: 0 auto;
-                padding: 10mm;
+                box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.25);
+                margin: 0 auto 24px auto;
+                padding: 8mm 6mm;
                 width: var(--paper-width);
                 min-height: var(--paper-height);
                 position: relative;
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 border-radius: 4px;
+                box-sizing: border-box;
             }
         }
 
@@ -57,30 +68,85 @@
             @page {
                 margin: 0;
             }
-            /* Dinamis setting size berdasarkan class pada body */
-            body.print-a4 { size: A4; }
-            body.print-legal { size: legal; }
+            /* Setting ukuran kertas khusus saat cetak */
+            body.print-a4 { size: A4 portrait; }
+            body.print-f4 { size: 215.9mm 330mm; }
 
-            body {
-                background: white !important;
-                margin: 0;
-                padding: 0;
+            html, body {
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: var(--paper-width) !important;
+                height: auto !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
-            .no-print {
+            .no-print, header, aside, .no-print * {
                 display: none !important;
+                height: 0 !important;
+                width: 0 !important;
+                visibility: hidden !important;
+            }
+            main {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            section {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                display: block !important;
+                overflow: visible !important;
             }
             .preview-page {
                 box-shadow: none !important;
-                margin: 0 !important;
-                padding: 10mm !important;
+                margin: 0 auto !important;
+                padding: 8mm 5mm !important;
                 width: var(--paper-width) !important;
                 height: var(--paper-height) !important;
+                border: none !important;
+                background: #ffffff !important;
+                position: relative !important;
+                box-sizing: border-box !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .preview-page:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            .ktp-card {
+                /* Penguncian mutlak ukuran KTP agar tidak mengecil */
+                width: 85.6mm !important;
+                height: 53.98mm !important;
+                min-width: 85.6mm !important;
+                min-height: 53.98mm !important;
+                max-width: 85.6mm !important;
+                max-height: 53.98mm !important;
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
+                box-sizing: border-box !important;
             }
         }
 
         .ktp-card {
             width: var(--ktp-width);
             height: var(--ktp-height);
+            min-width: var(--ktp-width);
+            min-height: var(--ktp-height);
+            max-width: var(--ktp-width);
+            max-height: var(--ktp-height);
             border: 1px solid #cbd5e1;
             overflow: hidden;
             position: relative;
@@ -89,6 +155,8 @@
             align-items: center;
             justify-content: center;
             border-radius: 2px;
+            box-sizing: border-box;
+            flex-shrink: 0;
         }
 
         .ktp-card img {
@@ -100,14 +168,14 @@
         .grid-6 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10mm 5mm;
+            gap: 8mm 5mm;
             justify-items: center;
         }
 
         .grid-10 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 6mm 5mm;
+            gap: 4mm 4mm;
             justify-items: center;
         }
 
@@ -119,24 +187,24 @@
         }
     </style>
 </head>
-<body class="font-sans print-a4 min-h-screen text-slate-100 flex flex-col h-screen overflow-hidden selection:bg-blue-500 selection:text-white" id="mainBody">
+<body class="font-sans print-a4 w-screen h-screen overflow-hidden text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white" id="mainBody">
 
-    <!-- Header App Bar (Hidden on Print) -->
-    <header class="no-print bg-slate-900/90 backdrop-blur-md border-b border-blue-800/50 text-white px-6 py-3 shadow-lg flex-none z-30">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Header App Bar Desktop Mode (Hidden on Print) -->
+    <header class="no-print bg-slate-950/95 backdrop-blur-xl border-b border-blue-800/60 text-white px-5 py-2.5 shadow-2xl flex-none z-30">
+        <div class="w-full flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="p-1 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-lg shadow-md shadow-blue-500/20">
-                    <img src="https://iili.io/fGbDPzQ.th.png" alt="Logo Fami Collection" class="h-8 w-auto rounded object-cover" onerror="this.src='https://via.placeholder.com/40'">
+                <div class="p-1 bg-gradient-to-tr from-blue-600 via-indigo-500 to-blue-400 rounded-lg shadow-md shadow-blue-500/30 ring-1 ring-blue-400/40">
+                    <img src="https://iili.io/CZ40WMb.th.png" alt="Logo Fami Collection" class="h-8 w-auto rounded object-cover" onerror="this.src='https://via.placeholder.com/40'">
                 </div>
                 <div>
-                    <h1 class="text-lg font-black tracking-wide bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-transparent flex items-center gap-2">
-                        CETAK KTP
+                    <h1 class="text-base font-black tracking-wide bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-transparent flex items-center gap-2">
+                        CETAK KTP PRESISI
                     </h1>
                 </div>
             </div>
             
             <div class="flex items-center gap-4">
-                <a href="https://www.famicollection.my.id" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 bg-blue-900/60 hover:bg-blue-800/80 text-blue-200 text-xs px-3 py-1.5 rounded-lg border border-blue-700/50 transition shadow-inner">
+                <a href="https://www.famicollection.my.id" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 bg-blue-950/80 hover:bg-blue-900/90 text-blue-200 text-xs px-3.5 py-1.5 rounded-lg border border-blue-600/50 transition shadow-inner">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     www.famicollection.my.id
                 </a>
@@ -144,14 +212,14 @@
         </div>
     </header>
 
-    <!-- Main Application Container (Full Screen Layout for Laptop & Tablet) -->
-    <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative z-10 max-w-[1800px] w-full mx-auto">
+    <!-- Main Desktop Workspace Container -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative z-10 w-full h-[calc(100vh-53px)]">
         
         <!-- Sidebar Controls Panel (Left) -->
-        <aside class="no-print w-full md:w-80 lg:w-96 bg-slate-900/80 backdrop-blur-xl border-r border-blue-800/40 p-4 md:p-5 flex flex-col gap-4 overflow-y-auto flex-none">
+        <aside class="no-print w-full md:w-80 lg:w-96 bg-slate-950/80 backdrop-blur-2xl border-r border-blue-800/40 p-4 md:p-5 flex flex-col gap-4 overflow-y-auto h-full flex-none shadow-2xl">
             
             <!-- 1. Upload Section -->
-            <div class="bg-slate-800/70 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
+            <div class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
                 <h2 class="text-xs font-bold mb-3 pb-2 text-blue-300 border-b border-blue-700/50 uppercase tracking-wider flex items-center gap-2">
                     <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
                     Unggah Gambar KTP
@@ -159,26 +227,26 @@
                 <div class="space-y-3">
                     <div>
                         <label class="block text-[11px] font-semibold text-blue-200 mb-1">FOTO DEPAN KTP</label>
-                        <input type="file" id="frontInput" accept="image/*" class="w-full text-xs text-slate-300 bg-slate-900/80 rounded-lg border border-blue-700/50 p-1.5 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-500 cursor-pointer transition" />
+                        <input type="file" id="frontInput" accept="image/*" class="w-full text-xs text-slate-300 bg-slate-950/80 rounded-lg border border-blue-700/50 p-1.5 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-500 cursor-pointer transition" />
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-blue-200 mb-1">FOTO BELAKANG KTP</label>
-                        <input type="file" id="backInput" accept="image/*" class="w-full text-xs text-slate-300 bg-slate-900/80 rounded-lg border border-blue-700/50 p-1.5 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-500 cursor-pointer transition" />
+                        <input type="file" id="backInput" accept="image/*" class="w-full text-xs text-slate-300 bg-slate-950/80 rounded-lg border border-blue-700/50 p-1.5 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-500 cursor-pointer transition" />
                     </div>
                 </div>
             </div>
 
             <!-- 2. Side Mode Section -->
-            <div class="bg-slate-800/70 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
+            <div class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
                 <h2 class="text-xs font-bold mb-3 pb-2 text-blue-300 border-b border-blue-700/50 uppercase tracking-wider flex items-center gap-2">
                     <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
                     Mode Cetak Sisi
                 </h2>
                 <div class="flex flex-col gap-2">
-                    <button onclick="setSideMode('front')" id="btnSideFront" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-900/50 hover:bg-blue-900/50 text-slate-200 transition">
+                    <button onclick="setSideMode('front')" id="btnSideFront" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-950/50 hover:bg-blue-900/50 text-slate-200 transition">
                         <span class="font-bold block">Hanya Sisi Depan</span>
                     </button>
-                    <button onclick="setSideMode('back')" id="btnSideBack" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-900/50 hover:bg-blue-900/50 text-slate-200 transition">
+                    <button onclick="setSideMode('back')" id="btnSideBack" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-950/50 hover:bg-blue-900/50 text-slate-200 transition">
                         <span class="font-bold block">Hanya Sisi Belakang</span>
                     </button>
                     <button onclick="setSideMode('mixed')" id="btnSideMixed" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-500 bg-blue-600/30 text-white shadow-sm transition">
@@ -187,48 +255,43 @@
                 </div>
             </div>
 
-            <!-- 3. Layout Section (1-10 Slots) -->
-            <div class="bg-slate-800/70 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
+            <!-- 3. Layout Section (1-20 Slots) -->
+            <div class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
                 <div class="flex items-center justify-between mb-3 border-b border-blue-700/50 pb-2">
                     <h2 class="text-xs font-bold text-blue-300 uppercase tracking-wider flex items-center gap-2">
                         <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
-                        Jumlah Slot per Kertas
+                        Jumlah Slot Cetak
                     </h2>
                     <span id="activeSlotBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-blue-600 text-white shadow-sm border border-blue-400/40">6 Slot</span>
                 </div>
-                <p class="text-[11px] text-blue-200/80 mb-2.5 font-medium">Pilih jumlah slot cetak yang diinginkan (1 - 10):</p>
+                <p class="text-[11px] text-blue-200/80 mb-2.5 font-medium">Pilih jumlah slot cetak yang diinginkan (1 - 20):</p>
                 <div class="grid grid-cols-5 gap-1.5">
-                    <button onclick="setLayout(1)" id="btnLayout1" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">1</button>
-                    <button onclick="setLayout(2)" id="btnLayout2" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">2</button>
-                    <button onclick="setLayout(3)" id="btnLayout3" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">3</button>
-                    <button onclick="setLayout(4)" id="btnLayout4" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">4</button>
-                    <button onclick="setLayout(5)" id="btnLayout5" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">5</button>
+                    <button onclick="setLayout(1)" id="btnLayout1" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">1</button>
+                    <button onclick="setLayout(2)" id="btnLayout2" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">2</button>
+                    <button onclick="setLayout(3)" id="btnLayout3" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">3</button>
+                    <button onclick="setLayout(4)" id="btnLayout4" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">4</button>
+                    <button onclick="setLayout(5)" id="btnLayout5" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">5</button>
                     <button onclick="setLayout(6)" id="btnLayout6" class="layout-btn p-2 border border-blue-500 bg-blue-600 text-white font-black rounded-lg text-center text-xs shadow-md transition">6</button>
-                    <button onclick="setLayout(7)" id="btnLayout7" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">7</button>
-                    <button onclick="setLayout(8)" id="btnLayout8" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">8</button>
-                    <button onclick="setLayout(9)" id="btnLayout9" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">9</button>
-                    <button onclick="setLayout(10)" id="btnLayout10" class="layout-btn p-2 border border-blue-700/40 bg-slate-900/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">10</button>
+                    <button onclick="setLayout(7)" id="btnLayout7" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">7</button>
+                    <button onclick="setLayout(8)" id="btnLayout8" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">8</button>
+                    <button onclick="setLayout(9)" id="btnLayout9" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">9</button>
+                    <button onclick="setLayout(10)" id="btnLayout10" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">10</button>
+                    <button onclick="setLayout(11)" id="btnLayout11" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">11</button>
+                    <button onclick="setLayout(12)" id="btnLayout12" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">12</button>
+                    <button onclick="setLayout(13)" id="btnLayout13" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">13</button>
+                    <button onclick="setLayout(14)" id="btnLayout14" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">14</button>
+                    <button onclick="setLayout(15)" id="btnLayout15" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">15</button>
+                    <button onclick="setLayout(16)" id="btnLayout16" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">16</button>
+                    <button onclick="setLayout(17)" id="btnLayout17" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">17</button>
+                    <button onclick="setLayout(18)" id="btnLayout18" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">18</button>
+                    <button onclick="setLayout(19)" id="btnLayout19" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">19</button>
+                    <button onclick="setLayout(20)" id="btnLayout20" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">20</button>
                 </div>
-                <div class="mt-3 flex justify-between text-[10px] text-blue-300 font-semibold bg-slate-900/80 p-2 rounded-lg border border-blue-800/40">
-                    <span>1 - 8 Slot: <b class="text-blue-400">A4</b></span>
-                    <span>9 - 10 Slot: <b class="text-emerald-400">Legal</b></span>
-                </div>
-            </div>
-            
-            <!-- Important Notice Box -->
-            <div class="p-3.5 bg-amber-950/40 border border-amber-500/40 rounded-xl no-print text-amber-200">
-                <h3 class="font-bold text-xs mb-1 flex items-center gap-1.5 text-amber-300">
-                    <svg class="w-4 h-4 fill-current text-amber-400" viewBox="0 0 20 20"><path d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 10-2 0 1 1 0 002 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/></svg>
-                    PENTING UNTUK MODE LEGAL (9-10 Slot):
-                </h3>
-                <p class="text-[10px] text-amber-200/90 leading-relaxed">
-                    Jika memilih 9 atau 10 Slot, pastikan saat pengaturan cetak (Print dialog) diubah <b>"Paper Size"</b> ke <b>Legal</b> dan <b>Scale</b> tetap <b>100% (Actual Size)</b>.
-                </p>
             </div>
         </aside>
 
-        <!-- Main Workstation Preview Area (Right Panel - Laptop/Tablet Full Workspace) -->
-        <section class="flex-1 flex flex-col items-center overflow-y-auto p-4 md:p-6 bg-gradient-to-b from-blue-950/60 to-slate-950/80">
+        <!-- Main Workstation Preview Area (Right Panel) -->
+        <section class="flex-1 flex flex-col items-center overflow-y-auto h-full p-4 md:p-6 bg-gradient-to-b from-blue-950/70 via-slate-950/80 to-slate-950">
             
             <!-- Floating Workspace Action Header -->
             <div class="no-print mb-6 sticky top-0 z-20 w-full max-w-[220mm] flex flex-wrap gap-3 justify-between items-center bg-slate-900/90 backdrop-blur-md px-5 py-3 rounded-2xl shadow-xl border border-blue-500/30">
@@ -246,15 +309,12 @@
                 </button>
             </div>
 
-            <!-- Print Preview Sheet Container -->
-            <div id="printArea" class="preview-page transition-all duration-300 my-auto">
-                <div id="ktpGrid" class="grid-6">
-                    <!-- Cards are dynamically rendered here -->
-                </div>
+            <!-- Print Preview Container -->
+            <div id="printArea" class="w-full flex flex-col items-center">
+                <!-- Preview pages are dynamically rendered here -->
             </div>
             
-            <!-- Bottom Footer Text inside Preview Panel -->
-            <div class="no-print mt-6 mb-4 text-center space-y-1">
+            <div class="no-print mt-4 mb-8 text-center space-y-1">
                 <p class="text-xs text-blue-300/80 italic">Pratinjau cetak presisi pada ukuran kertas <span id="paperLabel" class="font-bold text-white">A4</span></p>
             </div>
         </section>
@@ -268,25 +328,51 @@
 
         const frontInput = document.getElementById('frontInput');
         const backInput = document.getElementById('backInput');
-        const ktpGrid = document.getElementById('ktpGrid');
-        const mainBody = document.getElementById('mainBody');
         const printArea = document.getElementById('printArea');
+        const mainBody = document.getElementById('mainBody');
         const paperIndicator = document.getElementById('paperIndicator');
         const paperLabel = document.getElementById('paperLabel');
+
+        // Fungsi optimasi & kompresi gambar otomatis agar cetak sangat cepat & tajam
+        function optimizeImage(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    // Ukuran standar presisi KTP pada resolusi cetak 300 DPI (1012 x 638 px)
+                    const targetWidth = 1012;
+                    const targetHeight = 638;
+                    canvas.width = targetWidth;
+                    canvas.height = targetHeight;
+                    const ctx = canvas.getContext('2d');
+                    
+                    ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    callback(compressedUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
 
         frontInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (file) {
-                frontImg = URL.createObjectURL(file);
-                renderGrid();
+                optimizeImage(file, (optimizedUrl) => {
+                    frontImg = optimizedUrl;
+                    renderGrid();
+                });
             }
         });
 
         backInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (file) {
-                backImg = URL.createObjectURL(file);
-                renderGrid();
+                optimizeImage(file, (optimizedUrl) => {
+                    backImg = optimizedUrl;
+                    renderGrid();
+                });
             }
         });
 
@@ -312,7 +398,7 @@
         function setLayout(num) {
             currentLayout = num;
             
-            // Update UI Button states for 1-10 slots
+            // Update UI Button states
             document.querySelectorAll('.layout-btn').forEach(btn => {
                 btn.classList.remove('border-blue-500', 'bg-blue-600', 'text-white', 'font-black', 'shadow-md');
                 btn.classList.add('border-blue-700/40', 'bg-slate-900/60', 'text-slate-200', 'font-bold');
@@ -325,23 +411,25 @@
             }
 
             const activeSlotBadge = document.getElementById('activeSlotBadge');
+            const totalPages = num > 10 ? 2 : 1;
             if (activeSlotBadge) {
-                activeSlotBadge.textContent = `${num} Slot`;
+                activeSlotBadge.textContent = `${num} Slot (${totalPages} Lembar)`;
             }
 
-            // Toggle Legal Paper Size (> 8 slots) vs A4 Paper Size (1 - 8 slots)
+            // Toggle F4 Paper Size (> 8 slots) vs A4 Paper Size (1 - 8 slots)
             if (num > 8) {
-                printArea.classList.add('mode-legal');
                 mainBody.classList.remove('print-a4');
-                mainBody.classList.add('print-legal');
-                ktpGrid.className = 'grid-10';
-                paperIndicator.textContent = 'Legal (215.9 x 355.6mm)';
-                paperLabel.textContent = 'Legal';
+                mainBody.classList.add('print-f4');
+                if (num > 10) {
+                    paperIndicator.textContent = 'F4 / Folio (215.9 x 330mm) - 2 Halaman';
+                    paperLabel.textContent = 'F4 / Folio (2 Halaman)';
+                } else {
+                    paperIndicator.textContent = 'F4 / Folio (215.9 x 330mm)';
+                    paperLabel.textContent = 'F4 / Folio';
+                }
             } else {
-                printArea.classList.remove('mode-legal');
-                mainBody.classList.remove('print-legal');
+                mainBody.classList.remove('print-f4');
                 mainBody.classList.add('print-a4');
-                ktpGrid.className = 'grid-6';
                 paperIndicator.textContent = 'A4 (210 x 297mm)';
                 paperLabel.textContent = 'A4';
             }
@@ -363,20 +451,50 @@
         }
 
         function renderGrid() {
-            ktpGrid.innerHTML = '';
-            const totalSlots = currentLayout;
-            for (let i = 0; i < totalSlots; i++) {
-                if (sideMode === 'front') {
-                    ktpGrid.appendChild(createCard(frontImg, 'DEPAN'));
-                } else if (sideMode === 'back') {
-                    ktpGrid.appendChild(createCard(backImg, 'BELAKANG'));
-                } else {
-                    if (i % 2 === 0) {
-                        ktpGrid.appendChild(createCard(frontImg, 'DEPAN'));
-                    } else {
-                        ktpGrid.appendChild(createCard(backImg, 'BELAKANG'));
-                    }
+            printArea.innerHTML = '';
+
+            const isF4 = currentLayout > 8;
+            const slotsPerPage = isF4 ? 10 : 8;
+            const totalPages = Math.ceil(currentLayout / slotsPerPage);
+
+            let globalSlotIndex = 0;
+
+            for (let page = 0; page < totalPages; page++) {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = `preview-page transition-all duration-300 ${isF4 ? 'mode-f4' : ''}`;
+
+                // Header indikator halaman pada mode pratinjau layar (Hidden saat cetak)
+                if (totalPages > 1) {
+                    const pageHeader = document.createElement('div');
+                    pageHeader.className = 'no-print mb-3 pb-1 border-b border-slate-200 text-slate-400 text-[10px] font-bold uppercase tracking-wider flex justify-between items-center';
+                    pageHeader.innerHTML = `<span>Halaman ${page + 1} dari ${totalPages}</span><span>Kertas ${isF4 ? 'F4 / Folio' : 'A4'}</span>`;
+                    pageDiv.appendChild(pageHeader);
                 }
+
+                const gridDiv = document.createElement('div');
+                gridDiv.className = isF4 ? 'grid-10' : (currentLayout <= 6 ? 'grid-6' : 'grid-10');
+
+                const slotsOnThisPage = Math.min(slotsPerPage, currentLayout - globalSlotIndex);
+
+                for (let i = 0; i < slotsOnThisPage; i++) {
+                    let card;
+                    if (sideMode === 'front') {
+                        card = createCard(frontImg, 'DEPAN');
+                    } else if (sideMode === 'back') {
+                        card = createCard(backImg, 'BELAKANG');
+                    } else {
+                        if (globalSlotIndex % 2 === 0) {
+                            card = createCard(frontImg, 'DEPAN');
+                        } else {
+                            card = createCard(backImg, 'BELAKANG');
+                        }
+                    }
+                    gridDiv.appendChild(card);
+                    globalSlotIndex++;
+                }
+
+                pageDiv.appendChild(gridDiv);
+                printArea.appendChild(pageDiv);
             }
         }
 
