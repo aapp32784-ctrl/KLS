@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Cetak KTP FM</title>
+    <title>Cetak KTP</title>
     <!-- Favicon Aplikasi -->
     <link rel="icon" type="image/png" href="https://iili.io/CZ40WMb.th.png">
     <link rel="apple-touch-icon" href="https://iili.io/CZ40WMb.th.png">
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <style>
         /* Standar Ukuran KTP Presisi: 85.6mm x 53.98mm */
         :root {
@@ -29,7 +30,7 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(11, 19, 41, 0.8);
+            background: rgba(11, 19, 41, 0.4);
         }
         ::-webkit-scrollbar-thumb {
             background: rgba(59, 130, 246, 0.4);
@@ -49,7 +50,82 @@
             }
             body {
                 background: linear-gradient(135deg, #070c18 0%, #0f172a 40%, #1e3a8a 80%, #0f172a 100%);
+                transition: background 0.3s ease;
             }
+            
+            /* Light Mode Styles */
+            body.light-mode {
+                background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 40%, #dbeafe 80%, #f8fafc 100%) !important;
+                color: #0f172a !important;
+            }
+            body.light-mode header {
+                background-color: rgba(255, 255, 255, 0.95) !important;
+                border-bottom-color: #cbd5e1 !important;
+                color: #0f172a !important;
+            }
+            body.light-mode header h1 {
+                background: linear-gradient(to right, #0f172a, #1e40af, #2563eb) !important;
+                -webkit-background-clip: text !important;
+                -webkit-text-fill-color: transparent !important;
+            }
+            body.light-mode aside {
+                background-color: rgba(255, 255, 255, 0.85) !important;
+                border-right-color: #cbd5e1 !important;
+                color: #1e293b !important;
+            }
+            body.light-mode aside .panel-card {
+                background-color: rgba(241, 245, 249, 0.9) !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+            }
+            body.light-mode aside h2 {
+                color: #1e40af !important;
+                border-bottom-color: #cbd5e1 !important;
+            }
+            body.light-mode aside label {
+                color: #334155 !important;
+            }
+            body.light-mode aside input[type="file"] {
+                background-color: #ffffff !important;
+                border-color: #cbd5e1 !important;
+                color: #334155 !important;
+            }
+            body.light-mode aside .side-btn,
+            body.light-mode aside .layout-btn {
+                background-color: #ffffff !important;
+                border-color: #cbd5e1 !important;
+                color: #334155 !important;
+            }
+            body.light-mode aside .side-btn:hover,
+            body.light-mode aside .layout-btn:hover {
+                background-color: #e2e8f0 !important;
+            }
+            body.light-mode aside .active-btn {
+                background-color: #2563eb !important;
+                border-color: #1d4ed8 !important;
+                color: #ffffff !important;
+                box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3) !important;
+            }
+            body.light-mode section {
+                background: linear-gradient(to bottom, rgba(226, 232, 240, 0.8), rgba(241, 245, 249, 0.9), #f8fafc) !important;
+            }
+            body.light-mode .sticky-action-bar {
+                background-color: rgba(255, 255, 255, 0.95) !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+            }
+            body.light-mode #paperIndicator {
+                color: #0f172a !important;
+            }
+            body.light-mode .paper-label-text {
+                color: #64748b !important;
+            }
+            body.light-mode .website-btn {
+                background-color: #e0f2fe !important;
+                color: #0369a1 !important;
+                border-color: #bae6fd !important;
+            }
+
             .preview-page {
                 background: white;
                 box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.25);
@@ -190,7 +266,7 @@
 <body class="font-sans print-a4 w-screen h-screen overflow-hidden text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white" id="mainBody">
 
     <!-- Header App Bar Desktop Mode (Hidden on Print) -->
-    <header class="no-print bg-slate-950/95 backdrop-blur-xl border-b border-blue-800/60 text-white px-5 py-2.5 shadow-2xl flex-none z-30">
+    <header class="no-print bg-slate-950/95 backdrop-blur-xl border-b border-blue-800/60 text-white px-5 py-2.5 shadow-2xl flex-none z-30 transition-all duration-300">
         <div class="w-full flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="p-1 bg-gradient-to-tr from-blue-600 via-indigo-500 to-blue-400 rounded-lg shadow-md shadow-blue-500/30 ring-1 ring-blue-400/40">
@@ -203,8 +279,15 @@
                 </div>
             </div>
             
-            <div class="flex items-center gap-4">
-                <a href="https://www.famicollection.my.id" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 bg-blue-950/80 hover:bg-blue-900/90 text-blue-200 text-xs px-3.5 py-1.5 rounded-lg border border-blue-600/50 transition shadow-inner">
+            <div class="flex items-center gap-3">
+                <!-- Dark / Light Mode Switcher Button -->
+                <button onclick="toggleTheme()" id="themeToggleBtn" class="flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-amber-300 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition-all shadow-md active:scale-95" title="Ganti Tema Mode Gelap / Terang">
+                    <span id="themeIcon" class="text-sm">🌙</span>
+                    <span id="themeText" class="font-semibold text-slate-200">Dark Mode</span>
+                </button>
+
+                <!-- Website Link -->
+                <a href="https://www.famicollection.my.id" target="_blank" rel="noopener noreferrer" class="website-btn hidden sm:flex items-center gap-2 bg-blue-950/80 hover:bg-blue-900/90 text-blue-200 text-xs px-3.5 py-1.5 rounded-lg border border-blue-600/50 transition shadow-inner">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     www.famicollection.my.id
                 </a>
@@ -216,10 +299,10 @@
     <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative z-10 w-full h-[calc(100vh-53px)]">
         
         <!-- Sidebar Controls Panel (Left) -->
-        <aside class="no-print w-full md:w-80 lg:w-96 bg-slate-950/80 backdrop-blur-2xl border-r border-blue-800/40 p-4 md:p-5 flex flex-col gap-4 overflow-y-auto h-full flex-none shadow-2xl">
+        <aside class="no-print w-full md:w-80 lg:w-96 bg-slate-950/80 backdrop-blur-2xl border-r border-blue-800/40 p-4 md:p-5 flex flex-col gap-4 overflow-y-auto h-full flex-none shadow-2xl transition-all duration-300">
             
             <!-- 1. Upload Section -->
-            <div class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
+            <div class="panel-card bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md transition-all duration-300">
                 <h2 class="text-xs font-bold mb-3 pb-2 text-blue-300 border-b border-blue-700/50 uppercase tracking-wider flex items-center gap-2">
                     <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">1</span>
                     Unggah Gambar KTP
@@ -237,26 +320,26 @@
             </div>
 
             <!-- 2. Side Mode Section -->
-            <div class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
+            <div class="panel-card bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md transition-all duration-300">
                 <h2 class="text-xs font-bold mb-3 pb-2 text-blue-300 border-b border-blue-700/50 uppercase tracking-wider flex items-center gap-2">
                     <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">2</span>
                     Mode Cetak Sisi
                 </h2>
                 <div class="flex flex-col gap-2">
-                    <button onclick="setSideMode('front')" id="btnSideFront" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-950/50 hover:bg-blue-900/50 text-slate-200 transition">
+                    <button onclick="setSideMode('front')" id="btnSideFront" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-950/50 hover:bg-blue-900/50 transition">
                         <span class="font-bold block">Hanya Sisi Depan</span>
                     </button>
-                    <button onclick="setSideMode('back')" id="btnSideBack" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-950/50 hover:bg-blue-900/50 text-slate-200 transition">
+                    <button onclick="setSideMode('back')" id="btnSideBack" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-700/40 bg-slate-950/50 hover:bg-blue-900/50 transition">
                         <span class="font-bold block">Hanya Sisi Belakang</span>
                     </button>
-                    <button onclick="setSideMode('mixed')" id="btnSideMixed" class="side-btn text-xs text-left p-2.5 rounded-lg border border-blue-500 bg-blue-600/30 text-white shadow-sm transition">
+                    <button onclick="setSideMode('mixed')" id="btnSideMixed" class="side-btn active-btn text-xs text-left p-2.5 rounded-lg border border-blue-500 bg-blue-600/30 text-white shadow-sm transition">
                         <span class="font-bold block">Depan & Belakang (Bolak-Balik)</span>
                     </button>
                 </div>
             </div>
 
             <!-- 3. Layout Section (1-20 Slots) -->
-            <div class="bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md">
+            <div class="panel-card bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-blue-700/40 shadow-md transition-all duration-300">
                 <div class="flex items-center justify-between mb-3 border-b border-blue-700/50 pb-2">
                     <h2 class="text-xs font-bold text-blue-300 uppercase tracking-wider flex items-center gap-2">
                         <span class="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-black">3</span>
@@ -264,41 +347,41 @@
                     </h2>
                     <span id="activeSlotBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-blue-600 text-white shadow-sm border border-blue-400/40">6 Slot</span>
                 </div>
-                <p class="text-[11px] text-blue-200/80 mb-2.5 font-medium">Pilih jumlah slot cetak yang diinginkan (1 - 20):</p>
+                <p class="text-[11px] opacity-80 mb-2.5 font-medium">Pilih jumlah slot cetak yang diinginkan (1 - 20):</p>
                 <div class="grid grid-cols-5 gap-1.5">
-                    <button onclick="setLayout(1)" id="btnLayout1" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">1</button>
-                    <button onclick="setLayout(2)" id="btnLayout2" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">2</button>
-                    <button onclick="setLayout(3)" id="btnLayout3" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">3</button>
-                    <button onclick="setLayout(4)" id="btnLayout4" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">4</button>
-                    <button onclick="setLayout(5)" id="btnLayout5" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">5</button>
-                    <button onclick="setLayout(6)" id="btnLayout6" class="layout-btn p-2 border border-blue-500 bg-blue-600 text-white font-black rounded-lg text-center text-xs shadow-md transition">6</button>
-                    <button onclick="setLayout(7)" id="btnLayout7" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">7</button>
-                    <button onclick="setLayout(8)" id="btnLayout8" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">8</button>
-                    <button onclick="setLayout(9)" id="btnLayout9" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">9</button>
-                    <button onclick="setLayout(10)" id="btnLayout10" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">10</button>
-                    <button onclick="setLayout(11)" id="btnLayout11" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">11</button>
-                    <button onclick="setLayout(12)" id="btnLayout12" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">12</button>
-                    <button onclick="setLayout(13)" id="btnLayout13" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">13</button>
-                    <button onclick="setLayout(14)" id="btnLayout14" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">14</button>
-                    <button onclick="setLayout(15)" id="btnLayout15" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">15</button>
-                    <button onclick="setLayout(16)" id="btnLayout16" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">16</button>
-                    <button onclick="setLayout(17)" id="btnLayout17" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">17</button>
-                    <button onclick="setLayout(18)" id="btnLayout18" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">18</button>
-                    <button onclick="setLayout(19)" id="btnLayout19" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">19</button>
-                    <button onclick="setLayout(20)" id="btnLayout20" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs text-slate-200 transition">20</button>
+                    <button onclick="setLayout(1)" id="btnLayout1" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">1</button>
+                    <button onclick="setLayout(2)" id="btnLayout2" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">2</button>
+                    <button onclick="setLayout(3)" id="btnLayout3" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">3</button>
+                    <button onclick="setLayout(4)" id="btnLayout4" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">4</button>
+                    <button onclick="setLayout(5)" id="btnLayout5" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">5</button>
+                    <button onclick="setLayout(6)" id="btnLayout6" class="layout-btn active-btn p-2 border border-blue-500 bg-blue-600 text-white font-black rounded-lg text-center text-xs shadow-md transition">6</button>
+                    <button onclick="setLayout(7)" id="btnLayout7" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">7</button>
+                    <button onclick="setLayout(8)" id="btnLayout8" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">8</button>
+                    <button onclick="setLayout(9)" id="btnLayout9" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">9</button>
+                    <button onclick="setLayout(10)" id="btnLayout10" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">10</button>
+                    <button onclick="setLayout(11)" id="btnLayout11" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">11</button>
+                    <button onclick="setLayout(12)" id="btnLayout12" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">12</button>
+                    <button onclick="setLayout(13)" id="btnLayout13" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">13</button>
+                    <button onclick="setLayout(14)" id="btnLayout14" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">14</button>
+                    <button onclick="setLayout(15)" id="btnLayout15" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">15</button>
+                    <button onclick="setLayout(16)" id="btnLayout16" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">16</button>
+                    <button onclick="setLayout(17)" id="btnLayout17" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">17</button>
+                    <button onclick="setLayout(18)" id="btnLayout18" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">18</button>
+                    <button onclick="setLayout(19)" id="btnLayout19" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">19</button>
+                    <button onclick="setLayout(20)" id="btnLayout20" class="layout-btn p-2 border border-blue-700/40 bg-slate-950/60 hover:bg-blue-900/60 rounded-lg text-center font-bold text-xs transition">20</button>
                 </div>
             </div>
         </aside>
 
         <!-- Main Workstation Preview Area (Right Panel) -->
-        <section class="flex-1 flex flex-col items-center overflow-y-auto h-full p-4 md:p-6 bg-gradient-to-b from-blue-950/70 via-slate-950/80 to-slate-950">
+        <section class="flex-1 flex flex-col items-center overflow-y-auto h-full p-4 md:p-6 bg-gradient-to-b from-blue-950/70 via-slate-950/80 to-slate-950 transition-all duration-300">
             
             <!-- Floating Workspace Action Header -->
-            <div class="no-print mb-6 sticky top-0 z-20 w-full max-w-[220mm] flex flex-wrap gap-3 justify-between items-center bg-slate-900/90 backdrop-blur-md px-5 py-3 rounded-2xl shadow-xl border border-blue-500/30">
+            <div class="sticky-action-bar no-print mb-6 sticky top-0 z-20 w-full max-w-[220mm] flex flex-wrap gap-3 justify-between items-center bg-slate-900/90 backdrop-blur-md px-5 py-3 rounded-2xl shadow-xl border border-blue-500/30 transition-all duration-300">
                 <div class="flex items-center gap-3">
                     <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
                     <div>
-                        <span class="text-[10px] uppercase font-extrabold text-blue-300/80 block tracking-wider">Format Kertas Saat Ini:</span>
+                        <span class="paper-indicator-label text-[10px] uppercase font-extrabold text-blue-300/80 block tracking-wider">Format Kertas Saat Ini:</span>
                         <span id="paperIndicator" class="text-sm font-black text-white">A4 (210 x 297mm)</span>
                     </div>
                 </div>
@@ -315,7 +398,7 @@
             </div>
             
             <div class="no-print mt-4 mb-8 text-center space-y-1">
-                <p class="text-xs text-blue-300/80 italic">Pratinjau cetak presisi pada ukuran kertas <span id="paperLabel" class="font-bold text-white">A4</span></p>
+                <p class="paper-label-text text-xs text-blue-300/80 italic">Pratinjau cetak presisi pada ukuran kertas <span id="paperLabel" class="font-bold">A4</span></p>
             </div>
         </section>
     </main>
@@ -325,6 +408,7 @@
         let sideMode = 'mixed';
         let frontImg = null;
         let backImg = null;
+        let isDarkMode = true;
 
         const frontInput = document.getElementById('frontInput');
         const backInput = document.getElementById('backInput');
@@ -332,6 +416,25 @@
         const mainBody = document.getElementById('mainBody');
         const paperIndicator = document.getElementById('paperIndicator');
         const paperLabel = document.getElementById('paperLabel');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        // Fungsi Toggle Mode Gelap / Terang
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                mainBody.classList.remove('light-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+                themeToggleBtn.className = "flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-amber-300 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition-all shadow-md active:scale-95";
+            } else {
+                mainBody.classList.add('light-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+                themeToggleBtn.className = "flex items-center gap-2 bg-white hover:bg-slate-100 text-amber-600 text-xs px-3 py-1.5 rounded-lg border border-slate-300 transition-all shadow-md active:scale-95";
+            }
+        }
 
         // Fungsi optimasi & kompresi gambar otomatis agar cetak sangat cepat & tajam
         function optimizeImage(file, callback) {
@@ -379,8 +482,7 @@
         function setSideMode(mode) {
             sideMode = mode;
             document.querySelectorAll('.side-btn').forEach(btn => {
-                btn.classList.remove('border-blue-500', 'bg-blue-600/30', 'text-white', 'shadow-sm');
-                btn.classList.add('border-blue-700/40', 'bg-slate-900/50', 'text-slate-200');
+                btn.classList.remove('active-btn', 'border-blue-500', 'bg-blue-600/30', 'text-white', 'shadow-sm');
             });
             
             let activeId = 'btnSideMixed';
@@ -389,8 +491,7 @@
             
             const activeBtn = document.getElementById(activeId);
             if (activeBtn) {
-                activeBtn.classList.add('border-blue-500', 'bg-blue-600/30', 'text-white', 'shadow-sm');
-                activeBtn.classList.remove('border-blue-700/40', 'bg-slate-900/50', 'text-slate-200');
+                activeBtn.classList.add('active-btn', 'border-blue-500', 'bg-blue-600/30', 'text-white', 'shadow-sm');
             }
             renderGrid();
         }
@@ -400,14 +501,12 @@
             
             // Update UI Button states
             document.querySelectorAll('.layout-btn').forEach(btn => {
-                btn.classList.remove('border-blue-500', 'bg-blue-600', 'text-white', 'font-black', 'shadow-md');
-                btn.classList.add('border-blue-700/40', 'bg-slate-900/60', 'text-slate-200', 'font-bold');
+                btn.classList.remove('active-btn', 'border-blue-500', 'bg-blue-600', 'text-white', 'font-black', 'shadow-md');
             });
             
             const activeBtn = document.getElementById(`btnLayout${num}`);
             if (activeBtn) {
-                activeBtn.classList.add('border-blue-500', 'bg-blue-600', 'text-white', 'font-black', 'shadow-md');
-                activeBtn.classList.remove('border-blue-700/40', 'bg-slate-900/60', 'text-slate-200', 'font-bold');
+                activeBtn.classList.add('active-btn', 'border-blue-500', 'bg-blue-600', 'text-white', 'font-black', 'shadow-md');
             }
 
             const activeSlotBadge = document.getElementById('activeSlotBadge');
