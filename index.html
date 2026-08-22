@@ -420,21 +420,51 @@
         const themeIcon = document.getElementById('themeIcon');
         const themeText = document.getElementById('themeText');
 
-        // Fungsi Toggle Mode Gelap / Terang
-        function toggleTheme() {
-            isDarkMode = !isDarkMode;
+        function applyTheme() {
             if (isDarkMode) {
                 mainBody.classList.remove('light-mode');
                 themeIcon.textContent = '🌙';
                 themeText.textContent = 'Dark Mode';
                 themeToggleBtn.className = "flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-amber-300 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition-all shadow-md active:scale-95";
+                try {
+                    localStorage.setItem('ktp_app_theme', 'dark');
+                } catch (e) {
+                    console.warn('Gagal menyimpan tema ke LocalStorage:', e);
+                }
             } else {
                 mainBody.classList.add('light-mode');
                 themeIcon.textContent = '☀️';
                 themeText.textContent = 'Light Mode';
                 themeToggleBtn.className = "flex items-center gap-2 bg-white hover:bg-slate-100 text-amber-600 text-xs px-3 py-1.5 rounded-lg border border-slate-300 transition-all shadow-md active:scale-95";
+                try {
+                    localStorage.setItem('ktp_app_theme', 'light');
+                } catch (e) {
+                    console.warn('Gagal menyimpan tema ke LocalStorage:', e);
+                }
             }
         }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            applyTheme();
+        }
+
+        function loadSavedTheme() {
+            try {
+                const savedTheme = localStorage.getItem('ktp_app_theme');
+                if (savedTheme === 'light') {
+                    isDarkMode = false;
+                } else if (savedTheme === 'dark') {
+                    isDarkMode = true;
+                }
+            } catch (e) {
+                console.warn('Akses LocalStorage tidak tersedia:', e);
+            }
+            applyTheme();
+        }
+
+        // Inisialisasi status tema saat pertama kali dijalankan
+        loadSavedTheme();
 
         // Fungsi optimasi & kompresi gambar otomatis agar cetak sangat cepat & tajam
         function optimizeImage(file, callback) {
